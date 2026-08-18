@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bank Marketing Predictor</title>
+
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Estimación de Propensión</h1>
+
+        <p class="descripcion">
+            Ingresa la información del cliente para estimar la probabilidad
+            de contratación de un depósito a plazo.
+        </p>
+
+        <form id="formulario">
+
+            <label for="age">Edad</label>
+            <input
+                type="number"
+                id="age"
+                min="18"
+                max="100"
+                required
+            >
+
+
+            <label for="job">Ocupación</label>
+            <select id="job" required>
+
+                <option value="">Seleccione una opción</option>
+
+                <option value="admin.">Administración</option>
+                <option value="blue-collar">Obrero</option>
+                <option value="entrepreneur">Emprendedor</option>
+                <option value="housemaid">Trabajo doméstico</option>
+                <option value="management">Gerencia</option>
+                <option value="retired">Jubilado</option>
+                <option value="self-employed">Independiente</option>
+                <option value="services">Servicios</option>
+                <option value="student">Estudiante</option>
+                <option value="technician">Técnico</option>
+                <option value="unemployed">Desempleado</option>
+                <option value="unknown">Desconocido</option>
+
+            </select>
+
+
+            <label for="marital">Estado civil</label>
+            <select id="marital" required>
+
+                <option value="">Seleccione una opción</option>
+
+                <option value="single">Soltero/a</option>
+                <option value="married">Casado/a</option>
+                <option value="divorced">Divorciado/a</option>
+
+            </select>
+
+
+            <label for="education">Nivel educativo</label>
+            <select id="education" required>
+
+                <option value="">Seleccione una opción</option>
+
+                <option value="primary">Primaria</option>
+                <option value="secondary">Secundaria</option>
+                <option value="tertiary">Educación superior</option>
+                <option value="unknown">Desconocido</option>
+
+            </select>
+
+
+            <label for="balance">Balance anual promedio</label>
+            <input
+                type="number"
+                id="balance"
+                step="0.01"
+                required
+            >
+
+
+            <label for="housing">Crédito hipotecario</label>
+            <select id="housing" required>
+
+                <option value="">Seleccione una opción</option>
+                <option value="yes">Sí</option>
+                <option value="no">No</option>
+
+            </select>
+
+
+            <label for="loan">Préstamo personal</label>
+            <select id="loan" required>
+
+                <option value="">Seleccione una opción</option>
+                <option value="yes">Sí</option>
+                <option value="no">No</option>
+
+            </select>
+
+
+            <label for="campaign">
+                Número de contactos durante la campaña
+            </label>
+
+            <input
+                type="number"
+                id="campaign"
+                min="1"
+                max="100"
+                required
+            >
+
+
+            <button type="submit">
+                Estimar propensión
+            </button>
+
+        </form>
+
+
+        <div id="resultado" class="resultado oculto">
+
+            <h2>Resultado</h2>
+
+            <p id="probabilidad"></p>
+
+            <p id="prediccion"></p>
+
+            <p id="clasificacion"></p>
+
+        </div>
+
+
+        <div id="error" class="error oculto"></div>
+
+    </div>
+
+
+    <script src="/static/app.js"></script>
+
+</body>
+
+</html>
